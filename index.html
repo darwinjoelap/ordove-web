@@ -25,14 +25,15 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=3">
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "Ordo",
+    "telephone": "+584146426269",
     "url": "https://ordove.com/",
     "logo": "https://ordove.com/assets/img/icon-512.png",
     "sameAs": ["https://www.instagram.com/ordove.app/", "https://www.tiktok.com/@ordove.app"],
@@ -41,6 +42,14 @@
   </script>
 </head>
 <body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M21.6 11.9A9.6 9.6 0 0 1 7.4 20.3L2 21.8l1.5-5.2A9.6 9.6 0 1 1 21.6 11.9Z"/><path fill="currentColor" stroke="none" d="M8 6.8q-2 1.3-1 4 2.4 5.1 7.4 6.1 2.8.3 3-2.5l-3-1.6-1.4 1.4q-2.4-1-3.4-3.4l1-1.3-1.2-2.7z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-salud" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></symbol>
+    <symbol id="i-lab" viewBox="0 0 24 24"><path d="M8 3h8m-6 0v7l-6 10q0 1 1 1h14q1 0 1-1l-6-10V3M8 14h8"/></symbol>
+    <symbol id="i-gestion" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  </svg>
   <a class="salto" href="#contenido">Saltar al contenido</a>
 
   <header class="encabezado">
@@ -49,77 +58,84 @@
         <img class="anillo" src="/assets/img/ordo-anillo.png" alt="" width="40" height="40">
         <img class="palabra" src="/assets/img/ordo-wordmark.png" alt="Ordo" width="92" height="30">
       </a>
-      <nav class="menu" aria-label="Principal">
+      <nav class="menu" id="menu" aria-label="Principal">
         <a href="#productos">Productos</a>
-        <a href="#salud">Ordo Salud</a>
         <a href="#por-que">Por qué Ordo</a>
+        <a href="#preguntas">Preguntas frecuentes</a>
         <a href="#demo">Contacto</a>
-        <a class="boton boton-primario boton-chico" href="https://wa.me/584245528750?text=Hola%2C%20quiero%20una%20DEMO%20de%20Ordo" target="_blank" rel="noopener">Pedir demo</a>
       </nav>
+      <a class="boton boton-primario boton-chico" href="https://wa.me/584146426269?text=Hola%2C%20quiero%20una%20demo%20de%20Ordo" target="_blank" rel="noopener">Pedir demo <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <button id="abrir" type="button" aria-label="Menú principal" aria-expanded="false" aria-controls="menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
   </header>
 
   <main id="contenido">
-
-    <section class="contenedor portada" aria-labelledby="titulo-portada">
-      <div class="portada-texto">
-        <p class="etiqueta">Software de gestión en la nube</p>
-        <h1 id="titulo-portada" class="titulo-xl">Orden para tu consulta, tu laboratorio y tu negocio.</h1>
-        <p class="lead">Tres sistemas en la nube con la tasa BCV al día, que se instalan como app en tu teléfono y tienen soporte directo, en tu idioma y en tu horario.</p>
-        <div class="acciones">
-          <a class="boton boton-primario" href="https://wa.me/584245528750?text=Hola%2C%20quiero%20una%20DEMO%20de%20Ordo" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg>
-            Pedir demo por WhatsApp
-          </a>
-          <a class="boton boton-secundario" href="#productos">Ver los productos</a>
-        </div>
-      </div>
-
-      <div class="portada-visual">
-        <figure class="telefono" role="img" aria-label="Ordo Salud en un teléfono: el médico dicta y la historia clínica se llena sola">
-          <div class="pantalla" aria-hidden="true">
-            <div class="pantalla-cabecera">
-              <img src="/assets/img/ordo-salud-simbolo.png" alt="" width="28" height="28">
-              <div><strong>Consulta · Pediatría</strong><span>Paciente demo, 8 años</span></div>
-            </div>
-            <div class="pantalla-cuerpo">
-              <div class="dictado">
-                <span class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
-                <div><strong>Dictando… 0:40</strong><span>La historia se llena sola</span></div>
-              </div>
-              <div class="campo"><small>Motivo de consulta</small><span>Soplo detectado en control de rutina</span></div>
-              <div class="campo"><small>Antecedentes</small><span>Sin antecedentes de importancia</span></div>
-              <div class="campo"><small>Examen físico</small><span>Soplo sistólico II/VI, foco pulmonar</span></div>
-              <div class="pantalla-pie"><span>Revise y firme</span><b>Cerrar consulta</b></div>
-            </div>
+    <section class="intro" aria-labelledby="titulo-portada">
+      <div class="contenedor portada">
+        <div class="copy">
+          <div class="selector" role="group" aria-label="Explora los productos de Ordo" hidden>
+            <button type="button" data-producto="salud" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-salud"/></svg>Salud</button>
+            <button type="button" data-producto="lab" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lab"/></svg>Lab</button>
+            <button type="button" data-producto="gestion" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gestion"/></svg>Gestión</button>
           </div>
+          <div aria-live="polite" aria-atomic="true">
+            <h1 id="titulo-portada"><span id="titular">Tu consulta,</span><br><em>en orden.</em></h1>
+            <p class="lead" id="descripcion">Con Ordo Salud, dicta la consulta, organiza tu agenda y genera récipes e informes desde un solo lugar.</p>
+          </div>
+          <div class="acciones">
+            <a id="solicitar" class="boton boton-primario" href="https://wa.me/584146426269?text=Hola%2C%20quiero%20una%20demo%20de%20Ordo%20Salud" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Pedir demo</a>
+            <a class="boton boton-secundario" href="#productos">Ver productos <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+
+        <figure class="escena">
+          <div class="orbita" aria-hidden="true"></div>
+          <a id="ampliar" href="/assets/img/panel-salud.webp">
+            <span class="portatil">
+              <img id="captura" src="/assets/img/panel-salud.webp" width="1860" height="1224" fetchpriority="high" alt="Agenda y resumen del día en Ordo Salud">
+            </span>
+            <span class="pie-captura">
+              <span>Datos de ejemplo</span>
+              <strong><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>Ampliar captura</strong>
+            </span>
+          </a>
         </figure>
       </div>
     </section>
 
+    <dialog id="visor" aria-labelledby="vista-titulo">
+      <form method="dialog">
+        <strong id="vista-titulo"></strong>
+        <button type="submit" aria-label="Cerrar captura" autofocus>×</button>
+      </form>
+      <div class="vista-scroll" tabindex="0">
+        <img id="vista-grande" width="1860" height="1224" alt="">
+      </div>
+    </dialog>
+
     <section class="rasgos" aria-label="Lo que tienen en común">
       <ul class="contenedor">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="#2280B2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Tasa BCV automática</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="#2280B2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>App en iPhone y Android</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="#2280B2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Datos de cada cliente aislados</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="#2280B2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>Soporte directo</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#2280B2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>iPhone y Android</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#2280B2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Datos protegidos</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#2280B2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>Soporte en Venezuela</li>
       </ul>
     </section>
 
     <section id="productos" class="contenedor seccion" aria-labelledby="titulo-productos">
       <div class="encabezado-seccion">
-        <h2 id="titulo-productos" class="titulo-m">Un sistema para cada forma de trabajo</h2>
-        <p class="lead">La misma base, la misma tasa y el mismo soporte. Cada producto con lo que su oficio necesita.</p>
+        <h2 id="titulo-productos" class="titulo-m">Elige tu Ordo</h2>
+        <p class="lead">Tres sistemas en la nube para consultorios, laboratorios y comercios.</p>
       </div>
       <div class="productos">
-        <article class="producto producto-destacado">
+        <article class="producto">
           <div class="producto-cabecera">
+            <img class="foto" src="/assets/img/escena-salud.webp" width="960" height="640" loading="lazy" alt="">
             <img src="/assets/img/ordo-salud-simbolo.png" alt="" width="64" height="64">
-            <span class="etiqueta" style="font-size:12px;padding:4px 12px">Nuevo</span>
           </div>
           <div>
             <h3>Ordo Salud</h3>
-            <p>Consultas médicas de cualquier especialidad. Dicte la consulta y la historia se escribe sola.</p>
+            <p>Dicta la consulta y revisa la historia clínica antes de firmarla.</p>
           </div>
           <ul>
             <li>Dictado por voz con IA</li>
@@ -132,6 +148,7 @@
 
         <article class="producto">
           <div class="producto-cabecera">
+            <img class="foto" src="/assets/img/escena-lab.webp" width="960" height="640" loading="lazy" alt="">
             <img src="/assets/img/ordo-lab-simbolo.png" alt="" width="64" height="64">
           </div>
           <div>
@@ -144,11 +161,12 @@
             <li>Informes PDF con enlace seguro</li>
             <li>Sigue funcionando sin conexión</li>
           </ul>
-          <a class="mas" href="https://wa.me/584245528750?text=Hola%2C%20quiero%20una%20DEMO%20de%20Ordo%20Lab" target="_blank" rel="noopener">Pedir demo de Ordo Lab →</a>
+          <a class="mas" href="https://wa.me/584146426269?text=Hola%2C%20quiero%20una%20DEMO%20de%20Ordo%20Lab" target="_blank" rel="noopener">Pedir demo de Ordo Lab →</a>
         </article>
 
         <article class="producto">
           <div class="producto-cabecera">
+            <img class="foto" src="/assets/img/escena-gestion.webp" width="960" height="640" loading="lazy" alt="">
             <img src="/assets/img/ordo-gestion-simbolo.png" alt="" width="64" height="64">
           </div>
           <div>
@@ -161,7 +179,7 @@
             <li>Comisiones de vendedores</li>
             <li>Importa tus productos desde Excel</li>
           </ul>
-          <a class="mas" href="https://wa.me/584245528750?text=Hola%2C%20quiero%20una%20DEMO%20de%20Ordo%20Gesti%C3%B3n" target="_blank" rel="noopener">Pedir demo de Ordo Gestión →</a>
+          <a class="mas" href="https://wa.me/584146426269?text=Hola%2C%20quiero%20una%20DEMO%20de%20Ordo%20Gesti%C3%B3n" target="_blank" rel="noopener">Pedir demo de Ordo Gestión →</a>
         </article>
       </div>
     </section>
@@ -171,17 +189,17 @@
         <div class="salud-cabecera">
           <div>
             <p class="antetitulo">Ordo Salud</p>
-            <h2 id="titulo-salud" class="titulo-l">Dicte la consulta. Ordo Salud la escribe.</h2>
+            <h2 id="titulo-salud" class="titulo-l">Dicta la consulta y revisa la historia clínica.</h2>
           </div>
-          <p>Usted habla como siempre. El sistema ordena cada dato en su campo de la historia. Usted revisa y firma.</p>
+          <p>Ordo Salud organiza lo que dices en el formato de tu especialidad. Tú decides qué queda en la historia clínica.</p>
         </div>
         <ol class="pasos">
-          <li><span class="numero">1</span><strong>Dicte</strong><span>Toque el micrófono y describa la consulta. Si se va la luz, suba la grabación después.</span></li>
-          <li><span class="numero">2</span><strong>Se ordena solo</strong><span>Motivo, antecedentes, examen físico: cada dato cae en su campo de la historia.</span></li>
-          <li><span class="numero">3</span><strong>Usted revisa y firma</strong><span>Corrija lo que haga falta, cierre la consulta y entregue el informe o el récipe en PDF.</span></li>
+          <li><span class="numero">1</span><strong>Graba la consulta</strong><span>Toca el micrófono y describe la consulta. Si se va la luz, sube la grabación después.</span></li>
+          <li><span class="numero">2</span><strong>Ordo organiza los datos</strong><span>Ordo separa el motivo de consulta, los antecedentes y el examen físico.</span></li>
+          <li><span class="numero">3</span><strong>Revisa y firma</strong><span>Corrige lo que haga falta, cierra la consulta y entrega el informe o el récipe en PDF.</span></li>
         </ol>
         <div>
-          <a class="boton boton-claro" href="https://wa.me/584245528750?text=Hola%2C%20quiero%20ver%20el%20dictado%20de%20Ordo%20Salud" target="_blank" rel="noopener">Ver el dictado en una demo</a>
+          <a class="boton boton-claro" href="https://wa.me/584146426269?text=Hola%2C%20quiero%20ver%20el%20dictado%20de%20Ordo%20Salud" target="_blank" rel="noopener">Ver el dictado en una demo</a>
         </div>
       </div>
     </section>
@@ -189,8 +207,8 @@
     <section id="por-que" class="contenedor seccion por-que" aria-labelledby="titulo-por-que">
       <div class="por-que-texto">
         <p class="antetitulo">Por qué Ordo</p>
-        <h2 id="titulo-por-que" class="titulo-m">Respaldo local, exigencia de plataforma internacional</h2>
-        <p class="lead">Desarrollamos, implementamos y damos soporte a cada sistema con un mismo equipo. Usted habla con quienes lo construyen.</p>
+        <h2 id="titulo-por-que" class="titulo-m">Habla con quienes crean tu sistema</h2>
+        <p class="lead">Desde Barquisimeto, el mismo equipo que desarrolla Ordo te acompaña en la instalación y responde tus preguntas.</p>
       </div>
       <div class="valores">
         <div class="valor">
@@ -206,28 +224,50 @@
         <div class="valor">
           <svg viewBox="0 0 24 24" fill="none" stroke="#2280B2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M6 15l4-4 3 3 5-6"/></svg>
           <h3>Implementación acompañada</h3>
-          <p>Configuramos el sistema, migramos sus datos y capacitamos a su equipo sin costo adicional.</p>
+          <p>Configuramos el sistema, migramos tus datos y capacitamos a tu equipo sin costo adicional.</p>
         </div>
         <div class="valor">
           <svg viewBox="0 0 24 24" fill="none" stroke="#2280B2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>
           <h3>Soporte directo</h3>
-          <p>Atención en su idioma y en su horario, con el mismo equipo que desarrolla el sistema.</p>
+          <p>Atención en tu idioma y en tu horario, con el mismo equipo que desarrolla el sistema.</p>
         </div>
+      </div>
+    </section>
+
+    <section class="contenedor preguntas seccion" id="preguntas" aria-labelledby="faq">
+      <h2 class="titulo-m" id="faq">Preguntas frecuentes</h2>
+      <div>
+        <details>
+          <summary>¿Puedo usar Ordo desde el teléfono?</summary>
+          <p>Sí. Los tres sistemas funcionan en la nube y puedes instalarlos como aplicación en iPhone y Android.</p>
+        </details>
+        <details>
+          <summary>¿Qué pasa con los datos que ya tengo?</summary>
+          <p>Te ayudamos a migrarlos y capacitamos a tu equipo sin costo adicional. En la demo podemos revisar qué sistema usas y cómo exportar tus datos.</p>
+        </details>
+        <details>
+          <summary>¿Cómo funciona la tasa del BCV?</summary>
+          <p>Ordo actualiza la tasa automáticamente para que puedas trabajar con montos en dólares y bolívares sin cargarla a mano.</p>
+        </details>
+        <details>
+          <summary>¿Qué necesito para la demo?</summary>
+          <p>Escríbenos por WhatsApp e indícanos qué producto quieres ver. Usamos datos de ejemplo, así que no necesitas compartir información de tus pacientes o clientes.</p>
+        </details>
       </div>
     </section>
 
     <section id="demo" class="llamado" aria-labelledby="titulo-demo">
       <div class="llamado-caja">
         <div>
-          <h2 id="titulo-demo" class="titulo-m" style="font-size:clamp(28px,3vw,36px)">Pida su demo de 20 minutos</h2>
-          <p>Escríbanos «DEMO» por WhatsApp y le mostramos el sistema con datos de ejemplo.</p>
+          <h2 id="titulo-demo" class="titulo-m" style="font-size:clamp(28px,3vw,36px)">Pide tu demo de 20 minutos</h2>
+          <p>Escríbenos por WhatsApp y te mostramos el sistema con datos de ejemplo.</p>
         </div>
         <div class="llamado-boton">
-          <a class="boton boton-primario" href="https://wa.me/584245528750?text=Hola%2C%20quiero%20una%20DEMO%20de%20Ordo" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg>
+          <a class="boton boton-primario" href="https://wa.me/584146426269?text=Hola%2C%20quiero%20una%20DEMO%20de%20Ordo" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
             Escribir por WhatsApp
           </a>
-          <span>+58 424 552 8750</span>
+          <a href="tel:+584146426269">+58 414 642 6269</a>
         </div>
       </div>
     </section>
@@ -243,7 +283,7 @@
       </div>
       <nav aria-label="Contacto">
         <strong>Contacto</strong>
-        <a href="https://wa.me/584245528750" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://wa.me/584146426269" target="_blank" rel="noopener">WhatsApp</a>
         <a href="https://www.instagram.com/ordove.app/" target="_blank" rel="noopener">Instagram</a>
         <a href="https://www.tiktok.com/@ordove.app" target="_blank" rel="noopener">TikTok</a>
       </nav>
@@ -253,6 +293,7 @@
     </div>
   </footer>
 
-  <script>document.getElementById('anio').textContent = new Date().getFullYear();</script>
+  <a class="whatsapp" href="https://wa.me/584146426269" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg></a>
+  <script src="/assets/ordo.js?v=3"></script>
 </body>
 </html>
