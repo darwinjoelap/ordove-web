@@ -151,18 +151,17 @@ body:has(#visor[open]) { overflow: hidden; }
 .producto .mas { margin-top: auto; display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; }
 
 /* Ordo Salud */
-.banda-salud { background: var(--marino); color: var(--blanco); }
+.banda-salud { background: white; }
 .banda-salud .contenedor { display: flex; flex-direction: column; gap: 48px; }
-.banda-salud h2 { color: var(--blanco); }
-.banda-salud .antetitulo { color: var(--verde-claro); }
+
 .salud-cabecera { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; }
 .salud-cabecera > div { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
-.salud-cabecera > p { flex: 1 1 340px; margin: 0; font-size: 17px; color: var(--sobre-marino); }
+.salud-cabecera > p { flex: 1 1 340px; margin: 0; font-size: 17px; color: var(--texto); }
 .pasos { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 20px; }
-.pasos li { flex: 1 1 280px; min-width: 0; padding: 28px; border-radius: 20px; background: var(--marino-2); display: flex; flex-direction: column; gap: 10px; }
-.pasos .numero { font-family: var(--display); font-weight: 900; font-size: 32px; color: var(--verde-claro); line-height: 1; }
+.pasos li { flex: 1 1 280px; min-width: 0; padding: 28px; border-radius: 20px; background: var(--hielo); display: flex; flex-direction: column; gap: 10px; }
+.pasos .numero { font-family: var(--display); font-weight: 900; font-size: 32px; color: var(--accion); line-height: 1; }
 .pasos strong { font-size: 19px; }
-.pasos span:last-child { color: var(--sobre-marino); font-size: 15px; }
+.pasos span:last-child { color: var(--texto); font-size: 15px; }
 
 /* Por qué Ordo */
 .por-que { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 56px; }
@@ -215,13 +214,54 @@ details p { margin: 0 24px 20px 0; color: var(--texto); }
 .rasgos svg { stroke: var(--accion); }
 .rasgos li + li { border-left: 1px solid var(--borde); }
 .rasgos ul { gap: 20px 0; }
+/* Ordo a Medida */
+.atajo { display: inline-block; font-size: 15px; margin-top: 20px; font-weight: 600; text-underline-offset: 4px; }
+.banda-salud .boton { border: 1px solid var(--borde); }
+.medida { background: linear-gradient(120deg, #092f4d 25%, #104b62); color: white; }
+.oferta { display: grid; grid-template-columns: 1fr 1fr; gap: 5%; align-items: center; }
+.oferta img { border-radius: 24px; width: 100%; }
+.medida h2 { color: white; margin: 14px 0 20px; text-wrap: balance; }
+.medida .antetitulo { color: var(--verde-claro); }
+.medida .lead, .proceso li { color: #d7e8ef; }
+.servicios { padding: 0; list-style: none; line-height: 1.5; }
+.servicios li { display: flex; gap: 10px; margin-top: 8px; }
+.servicios li::before { content: "✓"; color: var(--verde-claro); }
+.oferta .acciones { gap: 12px 24px; }
+#asesoria { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; color: white; text-underline-offset: 5px; }
+.proceso { display: grid; grid-template-columns: repeat(5,1fr); padding: 0; list-style: none; margin: 56px 0 0; gap: 24px; counter-reset: etapa; }
+.proceso li { border-top: 1px solid #ffffff40; padding-top: 18px; font-size: 15px; }
+.proceso li::before { counter-increment: etapa; content: counter(etapa,decimal-leading-zero); font-weight: 700; color: var(--verde-claro); }
+.proceso strong { display: block; color: white; font-size: 18px; margin: 6px 0; }
+body:has(#proyecto[open]) { overflow: hidden; }
+#proyecto { width: min(94vw, 650px); max-height: 92dvh; border: 0; color: var(--marino); border-radius: 24px; padding: 0; }
+#proyecto::backdrop { background: #08273cd9; }
+#solicitud { display: grid; padding: clamp(18px, 4vw, 32px); gap: 16px; }
+#solicitud header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+#cerrar-proyecto { font-size: 30px; width: 44px; flex: none; }
+#solicitud p { margin: 0; color: var(--texto); font-size: 14px; }
+.campos { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+#solicitud label { display: grid; min-width: 0; font-size: 14px; gap: 5px; font-weight: 600; }
+#solicitud :is(input, select, textarea) { width: 100%; min-width: 0; border: 1px solid #aec6d1; border-radius: 10px; padding: 10px; font: 400 16px var(--cuerpo); background: white; color: var(--marino); resize: vertical; }
+@media (max-width: 980px) {
+  .oferta { grid-template-columns: 1fr; gap: 32px; }
+  .oferta img { max-width: 660px; justify-self: center; }
+  .proceso { grid-template-columns: repeat(auto-fit, minmax(215px,1fr)); }
+}
+@media (max-width: 560px) {
+  .campos { grid-template-columns: minmax(0,1fr); }
+  #solicitud { grid-template-columns: minmax(0,1fr); }
+  #solicitud .boton { padding-inline: 10px; font-size: 14px; }
+  #solicitud h2 { font-size: 20px; }
+  .oferta .acciones { flex-direction: column; align-items: center; }
+  .proceso { margin-top: 32px; }
+}
 @media (max-width: 1050px) {
   .menu { gap: 16px; font-size: 14px; }
   .acciones .boton { font-size: 15px; padding-inline: 16px; }
   .rasgos li { font-size: 14px; gap: 8px; }
   .selector button { padding-inline: 16px; }
 }
-@media (max-width: 900px) {
+@media (max-width: 980px) {
   .encabezado .contenedor { flex-wrap: wrap; gap: 12px; }
   .marca { margin-right: auto; }
   .menu { width: 100%; order: 5; flex-wrap: wrap; }

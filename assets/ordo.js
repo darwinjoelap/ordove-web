@@ -48,7 +48,7 @@ function mostrarProducto(clave) {
   porId('descripcion').textContent = producto.descripcion;
   const mensaje = 'Hola, quiero una demo de Ordo ' + producto.nombre;
   enlace.href = base + '?text=' + encodeURIComponent(mensaje);
-  flotante.href = enlace.href;
+  actualizarAcceso();
   captura.src = '/assets/img/panel-' + clave + '.webp';
   captura.alt = producto.vista;
   ampliar.href = captura.src;
@@ -89,7 +89,13 @@ porId('anio').textContent = new Date().getFullYear();
 
 // En móviles, deja libre la portada y el contacto mientras sus botones están a la vista.
 const contacto = porId('demo');
+const medida = porId('a-medida');
+const asesoria = porId('asesoria');
 function actualizarAcceso() {
+  const zona = medida.getBoundingClientRect();
+  const destino = zona.top < window.innerHeight / 2 && zona.bottom > window.innerHeight / 2
+    ? asesoria.href : enlace.href;
+  if (flotante.href !== destino) flotante.href = destino;
   flotante.classList.toggle('visible',
     enlace.getBoundingClientRect().bottom < 70 &&
     contacto.getBoundingClientRect().top > window.innerHeight);
@@ -97,3 +103,38 @@ function actualizarAcceso() {
 window.addEventListener('scroll', actualizarAcceso, { passive: true });
 window.addEventListener('resize', actualizarAcceso);
 actualizarAcceso();
+
+const proyecto = porId('proyecto');
+const solicitud = porId('solicitud');
+porId('proponer').addEventListener('click', evento => {
+  if (!proyecto.showModal || evento.ctrlKey || evento.metaKey || evento.shiftKey) return;
+  evento.preventDefault();
+  proyecto.showModal();
+});
+porId('cerrar-proyecto').addEventListener('click', () => proyecto.close());
+const descripcion = solicitud.elements.descripcion;
+descripcion.addEventListener('input', () => descripcion.setCustomValidity(''));
+
+function mensajeProyecto(datos) {
+  const campos = {
+    nombre: 'Nombre', empresa: 'Empresa', telefono: 'WhatsApp', correo: 'Correo',
+    sector: 'Sector', tipo: 'Solución', descripcion: 'Proyecto', presupuesto: 'Presupuesto'
+  };
+  const lineas = ['Hola, me interesa Ordo a Medida.'];
+  for (const [campo, etiqueta] of Object.entries(campos)) {
+    const valor = datos.get(campo)?.trim();
+    if (valor) lineas.push(etiqueta + ': ' + valor);
+  }
+  return lineas.join('\n');
+}
+
+solicitud.addEventListener('submit', evento => {
+  evento.preventDefault();
+  if (!descripcion.value.trim()) {
+    descripcion.setCustomValidity('Describe brevemente qué quieres resolver.');
+    descripcion.reportValidity();
+    return;
+  }
+  const mensaje = mensajeProyecto(new FormData(solicitud));
+  window.open(base + '?text=' + encodeURIComponent(mensaje), '_blank', 'noopener,noreferrer');
+});
