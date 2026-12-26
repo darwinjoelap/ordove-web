@@ -7,12 +7,12 @@ const productos = {
   },
   lab: {
     nombre: 'Lab', titulo: 'Tu laboratorio,',
-    descripcion: 'Con Ordo Lab, registra órdenes, valida resultados y comparte informes de laboratorio con un enlace seguro.',
+    descripcion: 'Ordo Lab está en fase piloto. Solicita acceso anticipado para evaluar el flujo de órdenes y muestras con datos ficticios, sin uso clínico.',
     vista: 'Órdenes y estado de las muestras en Ordo Lab'
   },
   gestion: {
     nombre: 'Gestión', titulo: 'Tu negocio,',
-    descripcion: 'Con Ordo Gestión, controla tu inventario, prepara presupuestos y registra ventas en dólares y bolívares.',
+    descripcion: 'Con el acceso multiusuario de Ordo Gestión, tu equipo puede controlar el inventario, preparar presupuestos y registrar ventas en dólares y bolívares.',
     vista: 'Ventas, ingresos y presupuestos en Ordo Gestión'
   }
 };
@@ -46,8 +46,13 @@ function mostrarProducto(clave) {
   }
   porId('titular').textContent = producto.titulo;
   porId('descripcion').textContent = producto.descripcion;
-  const mensaje = 'Hola, quiero una demo de Ordo ' + producto.nombre;
-  enlace.href = base + '?text=' + encodeURIComponent(mensaje);
+  const piloto = clave === 'lab';
+  const destino = piloto ? porId('acceso-lab').href
+    : base + '?text=' + encodeURIComponent('Hola, quiero una demo de Ordo ' + producto.nombre);
+  for (const accion of [enlace, porId('accion-menu')]) {
+    accion.href = destino;
+    accion.querySelector('span').textContent = piloto ? 'Pedir acceso' : 'Pedir demo';
+  }
   actualizarAcceso();
   captura.src = '/assets/img/panel-' + clave + '.webp';
   captura.alt = producto.vista;
@@ -118,7 +123,7 @@ descripcion.addEventListener('input', () => descripcion.setCustomValidity(''));
 function mensajeProyecto(datos) {
   const campos = {
     nombre: 'Nombre', empresa: 'Empresa', telefono: 'WhatsApp', correo: 'Correo',
-    sector: 'Sector', tipo: 'Solución', descripcion: 'Proyecto', presupuesto: 'Presupuesto'
+    sector: 'Sector', tipo: 'Solución', descripcion: 'Proyecto'
   };
   const lineas = ['Hola, me interesa Ordo a Medida.'];
   for (const [campo, etiqueta] of Object.entries(campos)) {

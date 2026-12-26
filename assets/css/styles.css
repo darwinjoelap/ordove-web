@@ -147,6 +147,10 @@ body:has(#visor[open]) { overflow: hidden; }
 .producto-cabecera img:last-child { position: relative; margin: -36px 0 0 26px; background: white; padding: 7px; border-radius: 50%; width: 72px; }
 .producto h3 { font-family: var(--display); font-weight: 800; font-size: 26px; }
 .producto p { margin: 6px 0 0; color: var(--texto); }
+.producto .tarifa { display: flex; align-items: baseline; gap: 6px; min-height: 46px; font-size: 15px; }
+.tarifa strong { font-size: 30px; color: var(--accion); letter-spacing: -.04em; }
+.tarifa .piloto { align-self: center; border-radius: 20px; padding: 5px 14px; background: var(--menta); color: var(--menta-texto); font-size: 14px; letter-spacing: normal; }
+.producto .aviso-piloto { font-size: 14px; margin: 0; font-weight: 500; }
 .producto ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; }
 .producto .mas { margin-top: auto; display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; }
 

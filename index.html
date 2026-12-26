@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=4">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=5">
 
   <script type="application/ld+json">
   {
@@ -65,7 +65,7 @@
         <a href="#preguntas">Preguntas frecuentes</a>
         <a href="#demo">Contacto</a>
       </nav>
-      <a class="boton boton-primario boton-chico" href="https://wa.me/584146426269?text=Hola%2C%20quiero%20una%20demo%20de%20Ordo" target="_blank" rel="noopener">Pedir demo <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a id="accion-menu" class="boton boton-primario boton-chico" href="https://wa.me/584146426269?text=Hola%2C%20quiero%20una%20demo%20de%20Ordo" target="_blank" rel="noopener"><span>Pedir demo</span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <button id="abrir" type="button" aria-label="Menú principal" aria-expanded="false" aria-controls="menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
   </header>
@@ -84,7 +84,7 @@
             <p class="lead" id="descripcion">Con Ordo Salud, dicta la consulta, organiza tu agenda y genera récipes e informes desde un solo lugar.</p>
           </div>
           <div class="acciones">
-            <a id="solicitar" class="boton boton-primario" href="https://wa.me/584146426269?text=Hola%2C%20quiero%20una%20demo%20de%20Ordo%20Salud" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Pedir demo</a>
+            <a id="solicitar" class="boton boton-primario" href="https://wa.me/584146426269?text=Hola%2C%20quiero%20una%20demo%20de%20Ordo%20Salud" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span>Pedir demo</span></a>
             <a class="boton boton-secundario" href="#productos">Ver productos <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
           <a class="atajo" href="#a-medida">¿Necesitas software a medida? <span aria-hidden="true">→</span></a>
@@ -127,7 +127,7 @@
     <section id="productos" class="contenedor seccion" aria-labelledby="titulo-productos">
       <div class="encabezado-seccion">
         <h2 id="titulo-productos" class="titulo-m">Software que se adapta a tu forma de trabajar</h2>
-        <p class="lead">Elige un sistema listo para implementar o <a href="#a-medida">cuéntanos qué necesitas desarrollar</a>.</p>
+        <p class="lead">Explora nuestros productos o <a href="#a-medida">cuéntanos qué necesitas desarrollar</a>.</p>
       </div>
       <div class="productos">
         <article class="producto">
@@ -137,10 +137,11 @@
           </div>
           <div>
             <h3>Ordo Salud</h3>
+            <p class="tarifa">Desde <strong>$25</strong> USD al mes</p>
             <p>Dicta la consulta y revisa la historia clínica antes de firmarla.</p>
           </div>
           <ul>
-            <li>Dictado por voz con IA</li>
+            <li>Dictado con IA incluido</li>
             <li>Historia armada por especialidad</li>
             <li>Agenda, récipes e informes en PDF</li>
             <li>Cobros en USD y Bs</li>
@@ -155,15 +156,15 @@
           </div>
           <div>
             <h3>Ordo Lab</h3>
-            <p>Gestión para laboratorios clínicos, de la orden al informe validado.</p>
+            <p class="tarifa"><strong class="piloto">Acceso anticipado</strong></p>
+            <p>Buscamos laboratorios que quieran evaluar Ordo Lab antes del lanzamiento.</p>
           </div>
           <ul>
-            <li>Catálogo y rangos de referencia propios</li>
-            <li>Resultados validados con rectificación</li>
-            <li>Informes PDF con enlace seguro</li>
-            <li>Sigue funcionando sin conexión</li>
+            <li>Explora el registro de órdenes y el seguimiento de muestras.</li>
+            <li>Comparte tus sugerencias con el equipo de desarrollo.</li>
           </ul>
-          <a class="mas" href="https://wa.me/584146426269?text=Hola%2C%20quiero%20una%20DEMO%20de%20Ordo%20Lab" target="_blank" rel="noopener">Pedir demo de Ordo Lab →</a>
+          <p class="aviso-piloto">Piloto solo con datos ficticios. Sin uso clínico.</p>
+          <a id="acceso-lab" class="mas" href="https://wa.me/584146426269?text=Hola%2C%20quiero%20solicitar%20acceso%20al%20programa%20piloto%20de%20Ordo%20Lab." target="_blank" rel="noopener">Solicitar acceso al piloto →</a>
         </article>
 
         <article class="producto">
@@ -173,9 +174,11 @@
           </div>
           <div>
             <h3>Ordo Gestión</h3>
+            <p class="tarifa">Desde <strong>$39</strong> USD al mes</p>
             <p>Compras, ventas, presupuestos e inventario para comercios y distribuidoras.</p>
           </div>
           <ul>
+            <li>Acceso multiusuario incluido</li>
             <li>Inventario por lotes y vencimientos</li>
             <li>Presupuestos y ventas en USD y Bs</li>
             <li>Comisiones de vendedores</li>
@@ -263,7 +266,6 @@
         <label>¿Qué quieres resolver? *
           <textarea name="descripcion" rows="3" required maxlength="600" placeholder="Hoy usamos varias hojas de cálculo para…"></textarea>
         </label>
-        <label>Presupuesto estimado<input name="presupuesto" maxlength="50" placeholder="Monto o rango y moneda"></label>
         <p>Al continuar, compartirás estos datos con WhatsApp. Podrás revisar el mensaje antes de enviarlo a Ordo. Evita incluir información confidencial.</p>
         <button class="boton boton-primario" type="submit">Continuar a WhatsApp <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></button>
       </form>
@@ -304,7 +306,7 @@
       <div>
         <details>
           <summary>¿Puedo usar Ordo desde el teléfono?</summary>
-          <p>Sí. Los tres sistemas funcionan en la nube y puedes instalarlos como aplicación en iPhone y Android.</p>
+          <p>Sí. Puedes instalar Ordo Salud y Ordo Gestión como aplicaciones en iPhone y Android.</p>
         </details>
         <details>
           <summary>¿Qué pasa con los datos que ya tengo?</summary>
@@ -329,7 +331,7 @@
       <div class="llamado-caja">
         <div>
           <h2 id="titulo-demo" class="titulo-m" style="font-size:clamp(28px,3vw,36px)">Pide tu demo de 20 minutos</h2>
-          <p>Escríbenos por WhatsApp y te mostramos el sistema con datos de ejemplo.</p>
+          <p>Escríbenos por WhatsApp y te mostramos Ordo Salud u Ordo Gestión con datos de ejemplo.</p>
         </div>
         <div class="llamado-boton">
           <a class="boton boton-primario" href="https://wa.me/584146426269?text=Hola%2C%20quiero%20una%20DEMO%20de%20Ordo" target="_blank" rel="noopener">
@@ -363,6 +365,6 @@
   </footer>
 
   <a class="whatsapp" href="https://wa.me/584146426269" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg></a>
-  <script src="/assets/ordo.js?v=4"></script>
+  <script src="/assets/ordo.js?v=5"></script>
 </body>
 </html>
